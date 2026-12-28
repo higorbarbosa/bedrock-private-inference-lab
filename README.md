@@ -1,4 +1,4 @@
-# Private inference with Amazon Bedrock, AWS PrivateLink and local PII tokenization
+# Hands-on | Private inference with Amazon Bedrock, AWS PrivateLink and local PII tokenization
 
 [Português (Brasil)](README.pt-BR.md) · **VaultBridge** · AIP-C01 · Task 2.3 · Skill 2.3.4
 

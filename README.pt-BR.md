@@ -1,4 +1,4 @@
-# Inferência privada com Amazon Bedrock, AWS PrivateLink e pseudonimização local de dados pessoais
+# Hands-on | Inferência privada com Amazon Bedrock, AWS PrivateLink e pseudonimização local de dados pessoais
 
 [English](README.md) · **VaultBridge** · AIP-C01 · Task 2.3 · Skill 2.3.4
 
