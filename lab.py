@@ -26,7 +26,7 @@ shutdown -h +45
 export AWS_PAGER=""
 python3 - <<'WORKER'
 '''+p('code/worker.py').read_text()+'\nWORKER\n'
-    add('Branch','EC2::Instance',ImageId=ref('Linux'),InstanceType='t3.micro',SubnetId=sub,SecurityGroupIds=[client],IamInstanceProfile=profile,UserData=base64.b64encode(script.encode()).decode())
+    add('BranchV2','EC2::Instance',ImageId=ref('Linux'),InstanceType='t3.micro',SubnetId=sub,SecurityGroupIds=[client],IamInstanceProfile=profile,UserData=base64.b64encode(script.encode()).decode())
     return dict(Parameters={'Linux':dict(Type='AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>',Default='/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64')},Resources=r)
 
 def status():
@@ -39,11 +39,11 @@ def inspect():
     eni=ec.describe_network_interfaces(NetworkInterfaceIds=ep['NetworkInterfaceIds'])['NetworkInterfaces'][0]
     rt=ec.describe_route_tables(Filters=[dict(Name='vpc-id',Values=[ids['Boundary']])])['RouteTables']
     routes=[x.get('DestinationCidrBlock') for row in rt for x in row['Routes']]
-    vm=ec.describe_instances(InstanceIds=[ids['Branch']])['Reservations'][0]['Instances'][0]
-    data=dict(instance=ids['Branch'],privateIp=vm['PrivateIpAddress'],publicIp=vm.get('PublicIpAddress','None'),routes=routes,endpoint=ep['VpcEndpointId'],privateDns=ep['PrivateDnsEnabled'],address=eni['PrivateIpAddress'],state=ep['State'],service=ep['ServiceName'])
+    vm=ec.describe_instances(InstanceIds=[ids['BranchV2']])['Reservations'][0]['Instances'][0]
+    data=dict(instance=ids['BranchV2'],privateIp=vm['PrivateIpAddress'],publicIp=vm.get('PublicIpAddress','None'),routes=routes,endpoint=ep['VpcEndpointId'],privateDns=ep['PrivateDnsEnabled'],address=eni['PrivateIpAddress'],state=ep['State'],service=ep['ServiceName'])
     print(json.dumps(data,indent=2))
     for _ in range(40):
-        log=ec.get_console_output(InstanceId=ids['Branch'],Latest=True).get('Output','') or ''
+        log=ec.get_console_output(InstanceId=ids['BranchV2'],Latest=True).get('Output','') or ''
         if 'VBREPORT=' in log and ';ENDVB' in log:
             data.update(json.loads(zlib.decompress(base64.b64decode(log.split('VBREPORT=')[-1].split(';ENDVB')[0]))))
             print(json.dumps(data,indent=2))
@@ -60,6 +60,11 @@ if cmd=='deploy':
     state.write_text(stack)
     print(name,flush=True)
     cf.get_waiter('stack_create_complete').wait(StackName=stack,WaiterConfig={'Delay':10})
+    status()
+elif cmd=='refresh':
+    stack=state.read_text()
+    cf.update_stack(StackName=stack,TemplateBody=json.dumps(template()),Capabilities=['CAPABILITY_IAM'])
+    cf.get_waiter('stack_update_complete').wait(StackName=stack,WaiterConfig={'Delay':10})
     status()
 elif cmd=='status':status()
 elif cmd=='inspect':inspect()

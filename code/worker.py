@@ -39,13 +39,16 @@ def run():
     result['prompt']=prompt
     def call(model,endpoint):
         t=time.monotonic()
-        p=subprocess.run(['aws','bedrock-runtime','converse','--region',REGION,'--endpoint-url',endpoint,'--model-id',model,'--messages',json.dumps([dict(role='user',content=[dict(text=prompt)])]),'--inference-config','{"maxTokens":120,"temperature":0}','--cli-connect-timeout','3','--output','json'],capture_output=True,text=True,timeout=40,env={**os.environ,'AWS_MAX_ATTEMPTS':'1'})
+        p=subprocess.run(['aws','bedrock-runtime','converse','--region',REGION,'--endpoint-url',endpoint,'--model-id',model,'--messages',json.dumps([dict(role='user',content=[dict(text=prompt)])]),'--inference-config','{"maxTokens":120,"temperature":0}','--cli-connect-timeout','3','--output','json'],capture_output=True,text=True,timeout=40,env={**os.environ,'AWS_MAX_ATTEMPTS':'1','AWS_EC2_METADATA_SERVICE_TIMEOUT':'4'})
         ms=round((time.monotonic()-t)*1000)
         if p.returncode:
-            return dict(ms=ms,error=next((s for s in ['AccessDeniedException','ValidationException','ThrottlingException','Could not connect','timed out','Invalid choice','Unable to locate credentials'] if s in p.stderr),'CLI error'))
+            return dict(ms=ms,error=next((s for s in ['AccessDeniedException','ValidationException','ThrottlingException','Could not connect','timed out','Invalid choice','Unable to locate credentials'] if s in p.stderr),re.sub(r'[0-9]{12}', '[account]', p.stderr.strip()[:350])))
         r=json.loads(p.stdout)
         return dict(ms=ms,text=r['output']['message']['content'][0]['text'],usage=r['usage'],metrics=r['metrics'],stop=r['stopReason'])
-    result['offline']=call(MODEL,'https://'+HOST+':444')
+    try:
+        socket.create_connection((ip,444),timeout=2).close()
+        result['offline']='Unexpected TCP connection'
+    except OSError as e: result['offline']=str(e)
     result['denied']=call('amazon.nova-lite-v1:0','https://'+HOST)
     result['live']=call(MODEL,'https://'+HOST)
     if 'text' in result['live']:
