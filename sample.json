@@ -1,0 +1,46 @@
+{
+  "instance": "i-012bd24c97bc9ab22",
+  "privateIp": "10.76.1.180",
+  "publicIp": "None",
+  "routes": [
+    "10.76.0.0/16"
+  ],
+  "endpoint": "vpce-0a494890ff6f14edb",
+  "privateDns": true,
+  "address": "10.76.1.21",
+  "state": "available",
+  "service": "com.amazonaws.us-east-1.bedrock-runtime",
+  "tokenize_ms": 0.015,
+  "masked": {
+    "name": "[PERSON_001]",
+    "cpf": "[DOCUMENT_001]",
+    "account": "[ACCOUNT_001]",
+    "income": 12500,
+    "requestedCredit": 35000
+  },
+  "raw": "Blocked locally / identity",
+  "region": "Blocked locally / region",
+  "extra": "Blocked locally / identity",
+  "dns": "10.76.1.21",
+  "prompt": "Write exactly one factual sentence in English. Begin with [PERSON_001] and include requested credit and monthly income in BRL. Preserve the exact person placeholder. Omit document and account. No advice or decisions. {\"name\": \"[PERSON_001]\", \"cpf\": \"[DOCUMENT_001]\", \"account\": \"[ACCOUNT_001]\", \"income\": 12500, \"requestedCredit\": 35000}",
+  "offline": "timed out",
+  "denied": {
+    "ms": 986,
+    "error": "AccessDeniedException"
+  },
+  "live": {
+    "ms": 782,
+    "text": "[PERSON_001] has a monthly income of BRL 12,500 and has requested a credit of BRL 35,000.",
+    "usage": {
+      "inputTokens": 98,
+      "outputTokens": 39,
+      "totalTokens": 137
+    },
+    "metrics": {
+      "latencyMs": 266
+    },
+    "stop": "end_turn"
+  },
+  "final": "Mariana Costa has a monthly income of BRL 12,500 and has requested a credit of BRL 35,000.",
+  "restore_ms": 0.201
+}
