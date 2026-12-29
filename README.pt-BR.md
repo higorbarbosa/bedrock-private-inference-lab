@@ -2,11 +2,15 @@
 
 [English](README.md) · **VaultBridge** · AIP-C01 · Task 2.3 · Skill 2.3.4
 
-Em uma agência financeira, quem recebe uma solicitação de crédito costuma preparar um resumo para o analista. O valor solicitado e a renda mensal ajudam a contextualizar o pedido. Escrever essa nota é uma tarefa repetitiva, e a equipe ainda precisa conferir cada número.
+Ao resumir uma solicitação de crédito, vale separar os dados que ajudam a explicar o pedido dos que apenas identificam o cliente. Como fazer essa separação antes de enviar o texto ao modelo?
 
-O formulário também traz nome, CPF e conta bancária. Pela política da agência, esses três dados precisam ficar fora da chamada ao modelo. Como entregar ao analista um resumo com o nome da pessoa sem enviar esse nome ao modelo?
+## Conhecendo o VaultBridge
 
-Vamos acompanhar o pedido fictício de Mariana Costa no VaultBridge. Um programa em Python substitui os identificadores, chama o Amazon Nova Micro por um endpoint privado e recupera apenas o nome. A decisão de crédito continua com a equipe. Você vai conferir a mensagem enviada, testar uma porta bloqueada e identificar qual controle agiu em cada caso.
+O VaultBridge é uma aplicação que ajuda uma agência bancária a transformar uma solicitação de crédito em uma nota interna. Para escrever o resumo, o modelo precisa conhecer o pedido, mas pode trabalhar sem o nome, o CPF e a conta da cliente.
+
+Vamos acompanhar a solicitação fictícia de Mariana Costa. Um programa em Python troca os identificadores por apelidos antes de chamar o Nova Micro. Quando a resposta volta, o programa restaura apenas o nome. A decisão de crédito fica fora do exercício.
+
+Na AWS, uma instância EC2 simula a agência. Você vai conferir o texto enviado ao modelo e interromper a conexão privada para descobrir o que a rede protege e o que depende do código.
 
 #### Conhecendo a estrutura do projeto
 
@@ -15,7 +19,9 @@ Vamos acompanhar o pedido fictício de Mariana Costa no VaultBridge. Um programa
 ├─ 📄 [`code/worker.py`](code/worker.py) — substitui dados pessoais por apelidos<br>
 └─ 📄 [`tests.py`](tests.py) — testa o contrato localmente
 
-☁️ **O que será criado** · `lab.py deploy` — Uma instância EC2 simula uma agência em uma VPC isolada. Um endpoint de interface conecta a instância ao Bedrock e uma função IAM autoriza a inferência.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py deploy`. Uma instância EC2 simula uma agência em uma VPC isolada. Um endpoint de interface conecta a instância ao Bedrock e uma função IAM autoriza a inferência.
 
 **35–50 minutos · us-east-1 · laboratório independente.** Para explorar a execução gravada, baixe o repositório e abra [vaultbridge.html](vaultbridge.html) no navegador. Clique em **Next** para avançar. A página funciona sem rede.
 

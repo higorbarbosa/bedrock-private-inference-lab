@@ -2,11 +2,15 @@
 
 [Português (Brasil)](README.pt-BR.md) · **VaultBridge** · AIP-C01 · Task 2.3 · Skill 2.3.4
 
-Branch teams often turn structured credit requests into short notes for colleagues. The analyst needs to know how much the customer requested and how that compares with monthly income. Writing the note is repetitive, and the specialist still needs to check every number.
+When summarizing a credit request, some details explain what the customer needs. Others simply identify the customer. How can we separate the two before sending any text to a model?
 
-The form also contains a name, a Brazilian taxpayer identifier (CPF) and an account number. The branch wants those fields to stay out of the model request. How can a colleague still receive a personalized note?
+## Meet VaultBridge
 
-We'll follow a fictional customer, Mariana Costa, through VaultBridge. A small Python worker replaces identifiers, calls Amazon Nova Micro over a private endpoint and restores just the name. The model has no role in approving credit. You'll inspect the actual message, break connectivity deliberately and check which controls acted.
+VaultBridge helps a bank branch turn a credit request into an internal note. The model needs the details of the request, but it can write the summary without the customer’s name, tax ID or account number.
+
+We’ll follow a fictional customer, Mariana Costa. A Python program replaces identifiers with aliases before calling Nova Micro. When the answer returns, the program restores only her name. Credit decisions are outside the exercise.
+
+An EC2 instance stands in for the branch. You’ll inspect the actual message and interrupt the private connection to see what the network protects and what depends on the application.
 
 #### Explore the project
 
@@ -15,7 +19,9 @@ We'll follow a fictional customer, Mariana Costa, through VaultBridge. A small P
 ├─ 📄 [`code/worker.py`](code/worker.py) — replaces personal data with aliases<br>
 └─ 📄 [`tests.py`](tests.py) — checks the contract locally
 
-☁️ **What gets created** · `lab.py deploy` — An EC2 instance simulates a branch inside an isolated VPC. An interface endpoint connects it to Bedrock and an IAM role authorizes inference.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py deploy`. An EC2 instance simulates a branch inside an isolated VPC. An interface endpoint connects it to Bedrock and an IAM role authorizes inference.
 
 **35–50 minutes · us-east-1 · independent lab.** For a local replay, download the repository and open [vaultbridge.html](vaultbridge.html) in your browser. Select **Next** to follow the recorded run. The page makes no network calls.
 
