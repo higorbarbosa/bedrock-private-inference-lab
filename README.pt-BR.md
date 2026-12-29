@@ -8,6 +8,15 @@ O formulário também traz nome, CPF e conta bancária. Pela política da agênc
 
 Vamos acompanhar o pedido fictício de Mariana Costa no VaultBridge. Um programa em Python substitui os identificadores, chama o Amazon Nova Micro por um endpoint privado e recupera apenas o nome. A decisão de crédito continua com a equipe. Você vai conferir a mensagem enviada, testar uma porta bloqueada e identificar qual controle agiu em cada caso.
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-private-inference-lab/**<br>
+├─ 📄 [`lab.py`](lab.py) — define e implanta a stack<br>
+├─ 📄 [`code/worker.py`](code/worker.py) — substitui dados pessoais por apelidos<br>
+└─ 📄 [`tests.py`](tests.py) — testa o contrato localmente
+
+☁️ **O que será criado** · `lab.py deploy` — Uma instância EC2 simula uma agência em uma VPC isolada. Um endpoint de interface conecta a instância ao Bedrock e uma função IAM autoriza a inferência.
+
 **35–50 minutos · us-east-1 · laboratório independente.** Para explorar a execução gravada, baixe o repositório e abra [vaultbridge.html](vaultbridge.html) no navegador. Clique em **Next** para avançar. A página funciona sem rede.
 
 
@@ -60,6 +69,12 @@ flowchart LR
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-private-inference-lab.git vb234
 cd vb234
+ls -1
+```
+
+Confira se a listagem inclui `lab.py`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 python3 tests.py -v
 python3 -u lab.py deploy
 ```

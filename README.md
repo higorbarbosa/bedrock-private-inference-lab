@@ -8,6 +8,15 @@ The form also contains a name, a Brazilian taxpayer identifier (CPF) and an acco
 
 We'll follow a fictional customer, Mariana Costa, through VaultBridge. A small Python worker replaces identifiers, calls Amazon Nova Micro over a private endpoint and restores just the name. The model has no role in approving credit. You'll inspect the actual message, break connectivity deliberately and check which controls acted.
 
+#### Explore the project
+
+📂 **bedrock-private-inference-lab/**<br>
+├─ 📄 [`lab.py`](lab.py) — defines and deploys the stack<br>
+├─ 📄 [`code/worker.py`](code/worker.py) — replaces personal data with aliases<br>
+└─ 📄 [`tests.py`](tests.py) — checks the contract locally
+
+☁️ **What gets created** · `lab.py deploy` — An EC2 instance simulates a branch inside an isolated VPC. An interface endpoint connects it to Bedrock and an IAM role authorizes inference.
+
 **35–50 minutes · us-east-1 · independent lab.** For a local replay, download the repository and open [vaultbridge.html](vaultbridge.html) in your browser. Select **Next** to follow the recorded run. The page makes no network calls.
 
 
@@ -60,6 +69,12 @@ flowchart LR
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-private-inference-lab.git vb234
 cd vb234
+ls -1
+```
+
+Check that the listing includes `lab.py`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 python3 tests.py -v
 python3 -u lab.py deploy
 ```
